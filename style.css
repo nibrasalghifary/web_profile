@@ -1,0 +1,695 @@
+/* Basic Reset & Variables */
+:root {
+    --bg-dark: #000;
+    --text-light: #fff;
+    --text-gray: #ccc;
+    --accent-orange: #ff6600; /* Oranye dari gambar */
+    --accent-orange-glow: rgba(255, 102, 0, 0.5); /* Untuk efek glow */
+    --section-bg: #111;
+    --card-bg: #1a1a1a;
+    --border-color: #333;
+    --progress-bg: #444;
+    --progress-fill: var(--accent-orange);
+    --button-bg: #222;
+    --button-text: var(--accent-orange);
+    --shadow-dark: rgba(0, 0, 0, 0.5);
+
+    /* Fonts (mengambil yang mirip dengan gambar) */
+    --font-primary: 'Montserrat', sans-serif;
+    --font-secondary: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-secondary);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* Untuk rendering font yang lebih baik */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px; /* Sedikit padding di sisi agar tidak terlalu mepet */
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-orange);
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    color: var(--text-light);
+    margin-bottom: 0.5em;
+}
+
+p {
+    color: var(--text-gray);
+}
+
+/* Global Section Styling */
+section {
+    padding: 100px 0;
+    position: relative;
+}
+
+.section-title {
+    font-size: 2.5em;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent-orange);
+    margin-bottom: 80px; /* Jarak yang cukup jauh seperti di gambar */
+    position: relative;
+    letter-spacing: 2px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-orange);
+    margin: 15px auto 0;
+    box-shadow: 0 0 10px var(--accent-orange-glow);
+}
+
+/* Buttons */
+.btn-hire-me, .btn-download-cv, .btn-lets-chat {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: 1px solid var(--accent-orange);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.2);
+}
+
+.btn-hire-me:hover, .btn-download-cv:hover, .btn-lets-chat:hover {
+    background-color: var(--accent-orange);
+    color: var(--text-light);
+    box-shadow: 0 0 15px var(--accent-orange-glow);
+    transform: translateY(-2px);
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--bg-dark);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 20px var(--shadow-dark);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo .logo-text {
+    font-family: var(--font-primary);
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.navbar nav ul {
+    display: flex;
+    gap: 40px;
+}
+
+.navbar nav ul li a {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 1.1em;
+    color: var(--text-gray);
+}
+
+.navbar nav ul li a:hover {
+    color: var(--accent-orange);
+}
+
+.social-links-header {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links-header a {
+    color: var(--text-gray);
+    font-size: 1.2em;
+}
+
+.social-links-header a:hover {
+    color: var(--accent-orange);
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 100px 0;
+    display: flex;
+    align-items: center;
+    min-height: 80vh; /* Agar cukup tinggi */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-section .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-left {
+    flex: 1;
+    text-align: left;
+}
+
+.hero-left .greeting {
+    font-size: 1.4em;
+    font-weight: 500;
+    color: var(--text-gray);
+    margin-bottom: 10px;
+}
+
+.hero-left .name {
+    font-size: 4em;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1.1;
+    margin-bottom: 5px;
+}
+
+.hero-left .title {
+    font-size: 2.5em;
+    font-weight: 600;
+    color: var(--accent-orange);
+    margin-bottom: 15px;
+}
+
+.hero-left .location {
+    font-size: 1.1em;
+    color: var(--text-gray);
+    margin-bottom: 30px;
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-image-container {
+    width: 350px; /* Ukuran sesuai gambar */
+    height: 350px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--card-bg); /* Latar belakang untuk efek glow */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 50px var(--accent-orange-glow); /* Efek glow */
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7); /* Agar gambar lebih gelap seperti di contoh */
+}
+
+/* About Section */
+.about-section {
+    background-color: var(--section-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.about-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align item di awal */
+    gap: 80px;
+    flex-wrap: wrap; /* Untuk responsif */
+}
+
+.about-left {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-image-container-small {
+    width: 300px; /* Ukuran lebih kecil */
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--card-bg);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 40px var(--accent-orange-glow);
+}
+
+.profile-image-small {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.about-right {
+    flex: 2; /* Mengambil lebih banyak ruang */
+    min-width: 300px;
+    text-align: left;
+}
+
+.about-subtitle {
+    font-size: 2em;
+    font-weight: 600;
+    color: var(--accent-orange);
+    margin-bottom: 20px;
+}
+
+.about-description {
+    font-size: 1.1em;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+/* Skills Section */
+.skills-section {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.skills-grid {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+.skills-text-area {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+
+.skills-reflection {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: var(--accent-orange);
+    margin-bottom: 20px;
+}
+
+.skills-description-small {
+    font-size: 1em;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.experience {
+    display: flex;
+    align-items: flex-end; /* Mengatur teks agar sejajar di bawah */
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.experience-years {
+    font-size: 5em;
+    font-weight: 700;
+    color: var(--accent-orange);
+    line-height: 1; /* Penting untuk mengatur tinggi baris */
+}
+
+.experience-label {
+    font-size: 1.2em;
+    font-weight: 500;
+    color: var(--text-gray);
+    line-height: 1.2;
+}
+
+.skills-progress-area {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Jarak antar skill item */
+}
+
+.skill-item {
+    display: grid;
+    grid-template-columns: 1fr 3fr 0.5fr; /* Nama, Bar, Persen */
+    align-items: center;
+    gap: 15px;
+}
+
+.skill-name {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 1.1em;
+    color: var(--text-light);
+}
+
+.progress-bar-container {
+    background-color: var(--progress-bg);
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--progress-fill);
+    border-radius: 5px;
+    width: 0%; /* Default untuk animasi JS */
+    transition: width 1.5s ease-out; /* Animasi progres */
+    box-shadow: 0 0 8px var(--accent-orange-glow);
+}
+
+.skill-percentage {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 1.1em;
+    color: var(--text-light);
+    text-align: right;
+}
+
+/* Services Section */
+.services-section {
+    background-color: var(--section-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    justify-items: center;
+}
+
+.service-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px var(--shadow-dark);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    width: 100%;
+    max-width: 350px; /* Batasi lebar item */
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-orange);
+    box-shadow: 0 8px 20px var(--accent-orange-glow);
+}
+
+.service-icon {
+    font-size: 3em;
+    color: var(--accent-orange);
+    margin-bottom: 20px;
+    display: block; /* Agar margin bottom berfungsi */
+}
+
+.service-name {
+    font-family: var(--font-primary);
+    font-size: 1.3em;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+/* Contact Section */
+.contact-section {
+    text-align: center;
+}
+
+.contact-question {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 40px;
+}
+
+.btn-lets-chat {
+    font-size: 1.2em;
+    padding: 15px 40px;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--bg-dark);
+    padding: 30px 0;
+    text-align: center;
+    color: var(--text-gray);
+    border-top: 1px solid var(--border-color);
+}
+
+.footer p {
+    font-size: 0.9em;
+}
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 25px;
+    }
+
+    .navbar nav ul {
+        gap: 25px;
+    }
+
+    .hero-left .name {
+        font-size: 3.5em;
+    }
+
+    .hero-left .title {
+        font-size: 2em;
+    }
+
+    .profile-image-container {
+        width: 300px;
+        height: 300px;
+    }
+
+    .about-content, .skills-grid {
+        gap: 50px;
+    }
+
+    .about-subtitle {
+        font-size: 1.8em;
+    }
+
+    .skills-reflection {
+        font-size: 1.6em;
+    }
+
+    .experience-years {
+        font-size: 4em;
+    }
+
+    .experience-label {
+        font-size: 1.1em;
+    }
+
+    .contact-question {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .navbar nav {
+        order: 3; /* Pindah navigasi ke bawah */
+        width: 100%;
+    }
+    .navbar nav ul {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        margin-top: 10px;
+    }
+    .social-links-header {
+        order: 2;
+    }
+
+    .hero-section .container {
+        flex-direction: column-reverse; /* Gambar di atas, teks di bawah */
+        text-align: center;
+    }
+
+    .hero-left {
+        text-align: center;
+    }
+
+    .hero-left .name {
+        font-size: 3em;
+    }
+    .hero-left .title {
+        font-size: 1.8em;
+    }
+    .btn-hire-me {
+        margin-top: 25px;
+    }
+
+    .section-title {
+        font-size: 2em;
+        margin-bottom: 60px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    .about-right {
+        text-align: center;
+    }
+
+    .skills-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    .skills-text-area {
+        text-align: center;
+    }
+    .experience {
+        justify-content: center;
+    }
+
+    .skills-progress-area {
+        width: 100%;
+        max-width: 400px; /* Batasi lebar untuk tampilan lebih baik */
+    }
+    .skill-item {
+        grid-template-columns: 1fr 2fr 0.5fr; /* Sesuaikan lagi untuk mobile */
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+    }
+
+    .service-item {
+        padding: 30px 15px;
+    }
+
+    .contact-question {
+        font-size: 1.8em;
+    }
+    .btn-lets-chat {
+        font-size: 1em;
+        padding: 12px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .navbar .logo .logo-text {
+        font-size: 1.5em;
+    }
+
+    .hero-left .name {
+        font-size: 2.5em;
+    }
+    .hero-left .title {
+        font-size: 1.5em;
+    }
+    .profile-image-container {
+        width: 250px;
+        height: 250px;
+    }
+    .profile-image-container-small {
+        width: 200px;
+        height: 200px;
+    }
+
+    .section-title {
+        font-size: 1.8em;
+    }
+
+    .about-subtitle {
+        font-size: 1.5em;
+    }
+    .about-description {
+        font-size: 0.95em;
+    }
+
+    .skills-reflection {
+        font-size: 1.4em;
+    }
+    .experience-years {
+        font-size: 3em;
+    }
+    .experience-label {
+        font-size: 1em;
+    }
+
+    .skill-item {
+        grid-template-columns: 1fr 2fr 0.6fr;
+        font-size: 0.9em;
+    }
+
+    .service-icon {
+        font-size: 2.5em;
+    }
+    .service-name {
+        font-size: 1.1em;
+    }
+
+    .contact-question {
+        font-size: 1.5em;
+    }
+}
+
+/* Keyframe for nav link fade-in (if you want to add JS for burger menu) */
+@keyframes navLinkFade {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
